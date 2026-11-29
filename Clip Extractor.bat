@@ -1,5 +1,4 @@
-﻿@echo off
-chcp 65001 >nul
+@echo off
 title Clip Extractor
 
 :: Get script directory
@@ -18,18 +17,18 @@ if not errorlevel 1 (
     goto :found_python
 )
 echo.
-echo [ERROR] Gradio が見つかりません。setup.bat を実行してください。
+echo [ERROR] Gradio ��������܂���Bsetup.bat �����s���Ă��������B
 pause
 exit /b 1
 
 :found_python
-echo yt-dlp を最新版に更新しています...
+echo yt-dlp ���ŐV�łɍX�V���Ă��܂�...
 %PYTHON_CMD% -m pip install --upgrade --quiet --disable-pip-version-check "yt-dlp[default]" >nul 2>&1
 if errorlevel 1 (
-    echo [WARN] yt-dlp の更新に失敗しました。オフラインの場合は無視して構いません。
+    echo [WARN] yt-dlp �̍X�V�Ɏ��s���܂����B�I�t���C���̏ꍇ�͖������č\���܂���B
 )
-echo Clip Extractor を起動しています...
-echo ブラウザが自動で開きます。閉じるにはこのウィンドウを閉じてください。
+echo Clip Extractor ���N�����Ă��܂�...
+echo �u���E�U�������ŊJ���܂��B����ɂ͂��̃E�B���h�E����Ă��������B
 echo.
 
 :: launcher.py replaces an old Clip Extractor process on port 7860, then opens

@@ -2,6 +2,8 @@
 # multi-line `if (...)` blocks and goto labels and the window closes instantly.
 # eol=crlf forces CRLF in the working tree on every platform (incl. WSL),
 # so a future `git add --renormalize` can never silently convert them to LF.
+# .bat は CP932 (Shift_JIS) で保存する。UTF-8 + chcp 65001 だと cmd.exe が
+# goto や外部コマンドの後に読み取り位置を行の途中へずらして落ちる。
 *.bat   text eol=crlf
 *.cmd   text eol=crlf
 

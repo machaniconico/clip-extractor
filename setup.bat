@@ -1,22 +1,21 @@
-ï»¿@echo off
-chcp 65001 >nul
+@echo off
 setlocal EnableDelayedExpansion
 :: ==========================================
-:: ç®¡ç†è€…æ¨©é™ã®è‡ªå‹•å–å¾—
+:: ŠÇ—ÒŒ ŒÀ‚Ì©“®æ“¾
 :: ==========================================
 net session >nul 2>&1
 if errorlevel 1 (
-    echo [INFO] ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã«å¿…è¦ãªç®¡ç†è€…æ¨©é™ã‚’å–å¾—ã—ã¦ã„ã¾ã™...
+    echo [INFO] ƒZƒbƒgƒAƒbƒv‚É•K—v‚ÈŠÇ—ÒŒ ŒÀ‚ğæ“¾‚µ‚Ä‚¢‚Ü‚·...
     powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
     exit /b 0
 )
-title Clip Extractor - ã¯ã˜ã‚ã¦ã®ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—
+title Clip Extractor - ‚Í‚¶‚ß‚Ä‚ÌƒZƒbƒgƒAƒbƒv
 echo ==========================================================
-echo   Clip Extractor - ã¯ã˜ã‚ã¦ã®ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—
+echo   Clip Extractor - ‚Í‚¶‚ß‚Ä‚ÌƒZƒbƒgƒAƒbƒv
 echo ==========================================================
 echo.
-echo   ã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã§ã¯ã€ã‚¢ãƒ—ãƒªã®å‹•ä½œã«å¿…è¦ãªãƒ„ãƒ¼ãƒ«ã‚’è‡ªå‹•å°å…¥ã—ã¾ã™ã€‚
-echo   é€šå¸¸ã¯ 1 å›ã®å®Ÿè¡Œã§å®Œäº†ã—ã¾ã™ï¼ˆå®Œäº†ã¾ã§æ•°åˆ†ã‹ã‹ã‚Šã¾ã™ï¼‰ã€‚
+echo   ‚±‚ÌƒEƒBƒ“ƒhƒE‚Å‚ÍAƒAƒvƒŠ‚Ì“®ì‚É•K—v‚Èƒc[ƒ‹‚ğ©“®“±“ü‚µ‚Ü‚·B
+echo   ’Êí‚Í 1 ‰ñ‚ÌÀs‚ÅŠ®—¹‚µ‚Ü‚·iŠ®—¹‚Ü‚Å”•ª‚©‚©‚è‚Ü‚·jB
 echo.
 
 cd /d "%~dp0"
@@ -24,160 +23,167 @@ cd /d "%~dp0"
 :: ==========================================
 :: 1. Python
 :: ==========================================
-echo [1/6] Python ã‚’ç¢ºèªã—ã¦ã„ã¾ã™...
+echo [1/6] Python ‚ğŠm”F‚µ‚Ä‚¢‚Ü‚·...
 call :detect_python
 if not defined PYTHON_CMD (
-    echo [INFO] Python ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚winget ã§è‡ªå‹•ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã—ã¾ã™...
+    echo [INFO] Python ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñBwinget ‚Å©“®ƒCƒ“ƒXƒg[ƒ‹‚µ‚Ü‚·...
     winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements
     if errorlevel 1 (
-        echo [ERROR] Python ã®è‡ªå‹•ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã«å¤±æ•—ã—ã¾ã—ãŸã€‚
-        echo         https://www.python.org/downloads/ ã‹ã‚‰æ‰‹å‹•ã§ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã—ã€
-        echo         ã€ŒAdd Python to PATHã€ã«ãƒã‚§ãƒƒã‚¯ã‚’å…¥ã‚Œã¦ã‹ã‚‰å†åº¦ setup.bat ã‚’å®Ÿè¡Œã—ã¦ãã ã•ã„ã€‚
+        echo [ERROR] Python ‚Ì©“®ƒCƒ“ƒXƒg[ƒ‹‚É¸”s‚µ‚Ü‚µ‚½B
+        echo         https://www.python.org/downloads/ ‚©‚çè“®‚ÅƒCƒ“ƒXƒg[ƒ‹‚µA
+        echo         uAdd Python to PATHv‚Éƒ`ƒFƒbƒN‚ğ“ü‚ê‚Ä‚©‚çÄ“x setup.bat ‚ğÀs‚µ‚Ä‚­‚¾‚³‚¢B
         pause
         exit /b 1
     )
     call :refresh_path
     call :detect_python
     if not defined PYTHON_CMD (
-        echo [INFO] Python ã®å°å…¥ãŒå®Œäº†ã—ã¾ã—ãŸã€‚PATH ã‚’åæ˜ ã™ã‚‹ãŸã‚ã€
-        echo        ä¸€åº¦ã“ã®ç”»é¢ã‚’é–‰ã˜ã¦ setup.bat ã‚’ã‚‚ã†ä¸€åº¦å®Ÿè¡Œã—ã¦ãã ã•ã„ã€‚
+        echo [INFO] Python ‚Ì“±“ü‚ªŠ®—¹‚µ‚Ü‚µ‚½BPATH ‚ğ”½‰f‚·‚é‚½‚ßA
+        echo        ˆê“x‚±‚Ì‰æ–Ê‚ğ•Â‚¶‚Ä setup.bat ‚ğ‚à‚¤ˆê“xÀs‚µ‚Ä‚­‚¾‚³‚¢B
         pause
         exit /b 0
     )
 )
-echo [OK] Python ã‚’æ¤œå‡ºã—ã¾ã—ãŸ (%PYTHON_CMD%)
+echo [OK] Python ‚ğŒŸo‚µ‚Ü‚µ‚½ (%PYTHON_CMD%)
 %PYTHON_CMD% --version
 
 :: ==========================================
 :: 2. FFmpeg
 :: ==========================================
 echo.
-echo [2/6] FFmpegï¼ˆå‹•ç”»ã®åˆ‡ã‚ŠæŠœãã«å¿…é ˆï¼‰ã‚’ç¢ºèªã—ã¦ã„ã¾ã™...
+echo [2/6] FFmpegi“®‰æ‚ÌØ‚è”²‚«‚É•K{j‚ğŠm”F‚µ‚Ä‚¢‚Ü‚·...
 ffmpeg -version >nul 2>&1
 if errorlevel 1 (
-    echo [INFO] FFmpeg ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚winget ã§è‡ªå‹•ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã—ã¾ã™...
+    echo [INFO] FFmpeg ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñBwinget ‚Å©“®ƒCƒ“ƒXƒg[ƒ‹‚µ‚Ü‚·...
     winget install -e --id Gyan.FFmpeg --accept-package-agreements --accept-source-agreements
     if errorlevel 1 (
-        echo [WARN] FFmpeg ã®è‡ªå‹•ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã«å¤±æ•—ã—ã¾ã—ãŸã€‚
-        echo        https://ffmpeg.org/download.html ã‹ã‚‰æ‰‹å‹•ã§å°å…¥ã— PATH ã«è¿½åŠ ã—ã¦ãã ã•ã„ã€‚
+        echo [WARN] FFmpeg ‚Ì©“®ƒCƒ“ƒXƒg[ƒ‹‚É¸”s‚µ‚Ü‚µ‚½B
+        echo        https://ffmpeg.org/download.html ‚©‚çè“®‚Å“±“ü‚µ PATH ‚É’Ç‰Á‚µ‚Ä‚­‚¾‚³‚¢B
     ) else (
         call :refresh_path
         ffmpeg -version >nul 2>&1
         if errorlevel 1 (
-            echo [OK] FFmpeg ã‚’ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã—ã¾ã—ãŸã€‚PATH ã‚’åæ˜ ã™ã‚‹ãŸã‚ã€
-            echo      ä¸€åº¦ã“ã®ç”»é¢ã‚’é–‰ã˜ã¦ setup.bat ã‚’ã‚‚ã†ä¸€åº¦å®Ÿè¡Œã—ã¦ãã ã•ã„ã€‚
+            echo [OK] FFmpeg ‚ğƒCƒ“ƒXƒg[ƒ‹‚µ‚Ü‚µ‚½BPATH ‚ğ”½‰f‚·‚é‚½‚ßA
+            echo      ˆê“x‚±‚Ì‰æ–Ê‚ğ•Â‚¶‚Ä setup.bat ‚ğ‚à‚¤ˆê“xÀs‚µ‚Ä‚­‚¾‚³‚¢B
             pause
             exit /b 0
         )
-        echo [OK] FFmpeg ã‚’ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã—ã¾ã—ãŸ
+        echo [OK] FFmpeg ‚ğƒCƒ“ƒXƒg[ƒ‹‚µ‚Ü‚µ‚½
     )
 ) else (
-    echo [OK] FFmpeg ã‚’æ¤œå‡ºã—ã¾ã—ãŸ
+    echo [OK] FFmpeg ‚ğŒŸo‚µ‚Ü‚µ‚½
 )
 
 :: ==========================================
-:: 3. Python ä¾å­˜ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ & yt-dlp
+:: 3. Python ˆË‘¶ƒpƒbƒP[ƒW & yt-dlp
 :: ==========================================
 echo.
-echo [3/6] å¿…è¦ãª Python ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã‚’ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã—ã¦ã„ã¾ã™...
+echo [3/6] •K—v‚È Python ƒpƒbƒP[ƒW‚ğƒCƒ“ƒXƒg[ƒ‹‚µ‚Ä‚¢‚Ü‚·...
 %PYTHON_CMD% -m pip install --upgrade pip >nul 2>&1
 %PYTHON_CMD% -m pip install -r requirements.txt
 if errorlevel 1 (
-    echo [ERROR] Python ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã®ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã«å¤±æ•—ã—ã¾ã—ãŸã€‚
-    echo         ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒƒãƒˆæ¥ç¶šã‚’ç¢ºèªã—ã¦ã‹ã‚‰ setup.bat ã‚’å†å®Ÿè¡Œã—ã¦ãã ã•ã„ã€‚
+    echo [ERROR] Python ƒpƒbƒP[ƒW‚ÌƒCƒ“ƒXƒg[ƒ‹‚É¸”s‚µ‚Ü‚µ‚½B
+    echo         ƒCƒ“ƒ^[ƒlƒbƒgÚ‘±‚ğŠm”F‚µ‚Ä‚©‚ç setup.bat ‚ğÄÀs‚µ‚Ä‚­‚¾‚³‚¢B
     pause
     exit /b 1
 )
-echo [INFO] yt-dlp ã‚’æœ€æ–°ç‰ˆã«æ›´æ–°ã—ã¦ã„ã¾ã™...
+echo [INFO] yt-dlp ‚ğÅV”Å‚ÉXV‚µ‚Ä‚¢‚Ü‚·...
 %PYTHON_CMD% -m pip install --upgrade "yt-dlp[default]"
 if errorlevel 1 (
-    echo [WARN] yt-dlp ã®æ›´æ–°ã«å¤±æ•—ã—ã¾ã—ãŸã€‚YouTube ã§ HTTP 403 ãŒå‡ºã‚‹å ´åˆã¯å¾Œã»ã© setup.bat ã‚’å†å®Ÿè¡Œã—ã¦ãã ã•ã„ã€‚
+    echo [WARN] yt-dlp ‚ÌXV‚É¸”s‚µ‚Ü‚µ‚½BYouTube ‚Å HTTP 403 ‚ªo‚éê‡‚ÍŒã‚Ù‚Ç setup.bat ‚ğÄÀs‚µ‚Ä‚­‚¾‚³‚¢B
 ) else (
-    echo [OK] yt-dlp ã‚’æœ€æ–°ç‰ˆã«ã—ã¾ã—ãŸ
+    echo [OK] yt-dlp ‚ğÅV”Å‚É‚µ‚Ü‚µ‚½
 )
-echo [OK] Python ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã®å°å…¥ãŒå®Œäº†ã—ã¾ã—ãŸ
+echo [OK] Python ƒpƒbƒP[ƒW‚Ì“±“ü‚ªŠ®—¹‚µ‚Ü‚µ‚½
 
 :: ==========================================
-:: 4. CUDA ãƒ©ã‚¤ãƒ–ãƒ©ãƒª (NVIDIA GPU é«˜é€ŸåŒ–)
+:: 4. CUDA ƒ‰ƒCƒuƒ‰ƒŠ (NVIDIA GPU ‚‘¬‰»)
 :: ==========================================
 echo.
-echo [4/6] GPU é«˜é€ŸåŒ–ãƒ©ã‚¤ãƒ–ãƒ©ãƒª (CUDA) ã‚’å°å…¥ã—ã¦ã„ã¾ã™...
+echo [4/6] GPU ‚‘¬‰»ƒ‰ƒCƒuƒ‰ƒŠ (CUDA) ‚ğ“±“ü‚µ‚Ä‚¢‚Ü‚·...
 %PYTHON_CMD% -m pip install nvidia-cublas-cu12 nvidia-cudnn-cu12 2>nul
-echo [OK] CUDA ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã®ç¢ºèªãŒå®Œäº†ã—ã¾ã—ãŸï¼ˆGPU ãŒãªã„ PC ã§ã‚‚ CPU ã§å‹•ä½œã—ã¾ã™ï¼‰
+echo [OK] CUDA ƒ‰ƒCƒuƒ‰ƒŠ‚ÌŠm”F‚ªŠ®—¹‚µ‚Ü‚µ‚½iGPU ‚ª‚È‚¢ PC ‚Å‚à CPU ‚Å“®ì‚µ‚Ü‚·j
 
 :: ==========================================
-:: 5. Claude Code CLIï¼ˆä»»æ„ãƒ»é€šå¸¸ã¯ã‚¹ã‚­ãƒƒãƒ—ã§ OKï¼‰
+:: 5. Claude Code CLIi”CˆÓE’Êí‚ÍƒXƒLƒbƒv‚Å OKj
 :: ==========================================
 echo.
-echo [5/6] Claude Code CLIï¼ˆä»»æ„ï¼‰ã‚’ç¢ºèªã—ã¦ã„ã¾ã™...
-call claude --version >nul 2>&1
-if not errorlevel 1 (
-    echo [OK] Claude Code CLI ã¯ã™ã§ã«å°å…¥æ¸ˆã¿ã§ã™
-) else (
-    echo [INFO] ç„¡æ–™æ ã®ã‚ã‚‹ Gemini ã‚’ä½¿ã†å ´åˆã€Claude CLI ã¨ Node.js ã¯ä¸è¦ã§ã™ã€‚
-    choice /c NY /n /d N /t 10 /m "Claude CLI ã‚‚ä¸€ç·’ã«å°å…¥ã—ã¾ã™ã‹ï¼Ÿ [N=ã‚¹ã‚­ãƒƒãƒ—(æ¨å¥¨) / Y=å°å…¥] (10ç§’ã§è‡ªå‹•ã‚¹ã‚­ãƒƒãƒ—): "
-    if errorlevel 2 (
-        echo [INFO] Node.js ã‚’ç¢ºèªã—ã¦ã„ã¾ã™...
-        node --version >nul 2>&1
-        if errorlevel 1 (
-            echo [INFO] Node.js ã‚’ winget ã§è‡ªå‹•ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã—ã¾ã™...
-            winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements
-            call :refresh_path
-        )
-        call npm install -g @anthropic-ai/claude-code
-        if errorlevel 1 (
-            echo [WARN] Claude CLI ã®å°å…¥ã«å¤±æ•—ã—ã¾ã—ãŸï¼ˆGemini / OpenAI ãƒ¢ãƒ¼ãƒ‰ã¯å•é¡Œãªãä½¿ãˆã¾ã™ï¼‰ã€‚
-        ) else (
-            echo [OK] Claude Code CLI ã‚’å°å…¥ã—ã¾ã—ãŸ
-        )
-    ) else (
-        echo [SKIP] Claude CLI ã‚’ã‚¹ã‚­ãƒƒãƒ—ã—ã¾ã—ãŸï¼ˆã‚ã¨ã‹ã‚‰ã§ã‚‚å°å…¥ã§ãã¾ã™ï¼‰
-    )
-)
+echo [5/6] Claude Code CLIi”CˆÓj‚ğŠm”F‚µ‚Ä‚¢‚Ü‚·...
+where claude >nul 2>&1
+if not errorlevel 1 goto :claude_present
+echo [INFO] –³—¿˜g‚Ì‚ ‚é Gemini ‚ğg‚¤ê‡AClaude CLI ‚Æ Node.js ‚Í•s—v‚Å‚·B
+echo Claude CLI ‚àˆê‚É“±“ü‚µ‚Ü‚·‚©H [N=ƒXƒLƒbƒvE„§ / Y=“±“ü] 10•b‚Å©“®ƒXƒLƒbƒv‚µ‚Ü‚·
+choice /c NY /n /d N /t 10
+if errorlevel 2 goto :claude_install
+echo [SKIP] Claude CLI ‚ğƒXƒLƒbƒv‚µ‚Ü‚µ‚½i‚ ‚Æ‚©‚ç‚Å‚à“±“ü‚Å‚«‚Ü‚·j
+goto :claude_done
+
+:claude_present
+echo [OK] Claude Code CLI ‚Í‚·‚Å‚É“±“üÏ‚İ‚Å‚·
+goto :claude_done
+
+:claude_install
+echo [INFO] Node.js ‚ğŠm”F‚µ‚Ä‚¢‚Ü‚·...
+node --version >nul 2>&1
+if not errorlevel 1 goto :claude_npm
+echo [INFO] Node.js ‚ğ winget ‚Å©“®ƒCƒ“ƒXƒg[ƒ‹‚µ‚Ü‚·...
+winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements
+call :refresh_path
+:claude_npm
+call npm install -g @anthropic-ai/claude-code
+if errorlevel 1 goto :claude_failed
+echo [OK] Claude Code CLI ‚ğ“±“ü‚µ‚Ü‚µ‚½
+goto :claude_done
+:claude_failed
+echo [WARN] Claude CLI ‚Ì“±“ü‚É¸”s‚µ‚Ü‚µ‚½iGemini / OpenAI ƒ‚[ƒh‚Í–â‘è‚È‚­g‚¦‚Ü‚·jB
+:claude_done
 
 :: ==========================================
-:: 6. ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã‚·ãƒ§ãƒ¼ãƒˆã‚«ãƒƒãƒˆä½œæˆ
+:: 6. ƒfƒXƒNƒgƒbƒvƒVƒ‡[ƒgƒJƒbƒgì¬
 :: ==========================================
 echo.
-echo [6/6] ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã‚·ãƒ§ãƒ¼ãƒˆã‚«ãƒƒãƒˆã‚’ä½œæˆã—ã¦ã„ã¾ã™...
-powershell -NoProfile -Command "try { $desktop = [Environment]::GetFolderPath('Desktop'); $ws = New-Object -ComObject WScript.Shell; $sc = $ws.CreateShortcut(\"$desktop\Clip Extractor.lnk\"); $sc.TargetPath = '%~dp0Clip Extractor.bat'; $sc.WorkingDirectory = '%~dp0'; $iconPath = '%~dp0assets\icon.ico'; if (Test-Path $iconPath) { $sc.IconLocation = $iconPath } else { Write-Host '[WARN] assets\icon.ico ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ï¼ˆæ—¢å®šã‚¢ã‚¤ã‚³ãƒ³ã‚’ä½¿ç”¨ï¼‰' }; $sc.Description = 'Clip Extractor - é…ä¿¡åˆ‡ã‚ŠæŠœãè‡ªå‹•ç”Ÿæˆ'; $sc.Save(); Write-Host '[OK] ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã« Clip Extractor ã®ã‚·ãƒ§ãƒ¼ãƒˆã‚«ãƒƒãƒˆã‚’ä½œæˆã—ã¾ã—ãŸ' } catch { Write-Host '[WARN] ã‚·ãƒ§ãƒ¼ãƒˆã‚«ãƒƒãƒˆä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸ:' $_.Exception.Message }"
+echo [6/6] ƒfƒXƒNƒgƒbƒvƒVƒ‡[ƒgƒJƒbƒg‚ğì¬‚µ‚Ä‚¢‚Ü‚·...
+powershell -NoProfile -Command "try { $desktop = [Environment]::GetFolderPath('Desktop'); $ws = New-Object -ComObject WScript.Shell; $sc = $ws.CreateShortcut(\"$desktop\Clip Extractor.lnk\"); $sc.TargetPath = '%~dp0Clip Extractor.bat'; $sc.WorkingDirectory = '%~dp0'; $iconPath = '%~dp0assets\icon.ico'; if (Test-Path $iconPath) { $sc.IconLocation = $iconPath } else { Write-Host '[WARN] assets\icon.ico ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñiŠù’èƒAƒCƒRƒ“‚ğg—pj' }; $sc.Description = 'Clip Extractor - ”zMØ‚è”²‚«©“®¶¬'; $sc.Save(); Write-Host '[OK] ƒfƒXƒNƒgƒbƒv‚É Clip Extractor ‚ÌƒVƒ‡[ƒgƒJƒbƒg‚ğì¬‚µ‚Ü‚µ‚½' } catch { Write-Host '[WARN] ƒVƒ‡[ƒgƒJƒbƒgì¬‚É¸”s‚µ‚Ü‚µ‚½:' $_.Exception.Message }"
 
 echo.
 echo ==========================================================
-echo   ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ãŒå®Œäº†ã—ã¾ã—ãŸï¼
+echo   ƒZƒbƒgƒAƒbƒv‚ªŠ®—¹‚µ‚Ü‚µ‚½I
 echo ==========================================================
 echo.
-if exist "%~dp0.gemini_key" (
-    echo [OK] ä¿å­˜æ¸ˆã¿ã® API ã‚­ãƒ¼ã‚’æ¤œå‡ºã—ã¾ã—ãŸã€‚ã™ãä½¿ã„å§‹ã‚ã‚‰ã‚Œã¾ã™ï¼
-) else (
-    echo [æ¬¡ã®ã‚¹ãƒ†ãƒƒãƒ—ï¼ˆåˆå›ã ã‘ãƒ»ç´„2åˆ†ãƒ»ç„¡æ–™ï¼‰]
-    echo   1. Clip Extractor ã‚’èµ·å‹•ã—ã€ã€ŒSettings / è¨­å®šã€ã‚¿ãƒ–ã‚’é–‹ã
-    echo   2. Google AI Studio ^(https://aistudio.google.com/apikey^) ã§ç„¡æ–™ã‚­ãƒ¼ã‚’å–å¾—
-    echo   3. ã€ŒAPIã‚­ãƒ¼ã€æ¬„ã«è²¼ã£ã¦ã€ŒğŸ’¾ ã“ã®ã‚­ãƒ¼ã‚’ä¿å­˜ã€â†’ã€ŒğŸ” æ¥ç¶šãƒ†ã‚¹ãƒˆã€ã‚’æŠ¼ã™
-    echo   â€» è¿·ã£ãŸã‚‰åŒæ¢±ã®ã€ŒSETUP_GUIDE.htmlã€ï¼ˆå›³è§£ã‚¬ã‚¤ãƒ‰ï¼‰ã‚’ã”è¦§ãã ã•ã„ã€‚
-)
-echo.
-choice /c YN /n /m "ä»Šã™ã Clip Extractor ã‚’èµ·å‹•ã—ã¾ã™ã‹ï¼Ÿ [Y=èµ·å‹•ã™ã‚‹ / N=ã‚ã¨ã§èµ·å‹•]: "
-if errorlevel 2 (
-    echo.
-    echo èµ·å‹•ã™ã‚‹ã¨ãã¯ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã®ã€ŒClip Extractorã€ã¾ãŸã¯
-    echo ã“ã®ãƒ•ã‚©ãƒ«ãƒ€ã®ã€ŒClip Extractor.batã€ã‚’ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯ã—ã¦ãã ã•ã„ã€‚
-    pause
-    exit /b 0
-)
+if not exist "%~dp0.gemini_key" goto :show_key_steps
+echo [OK] •Û‘¶Ï‚İ‚Ì API ƒL[‚ğŒŸo‚µ‚Ü‚µ‚½B‚·‚®g‚¢n‚ß‚ç‚ê‚Ü‚·I
+goto :ask_launch
 
-if not exist "%~dp0.gemini_key" (
-    if exist "%~dp0SETUP_GUIDE.html" (
-        echo [INFO] åˆå›ç”¨ã®å›³è§£ã‚¬ã‚¤ãƒ‰ï¼ˆSETUP_GUIDE.htmlï¼‰ã‚’ãƒ–ãƒ©ã‚¦ã‚¶ã§é–‹ãã¾ã™...
-        start "" "%~dp0SETUP_GUIDE.html"
-    )
-)
-echo [INFO] Clip Extractor ã‚’èµ·å‹•ã—ã¦ã„ã¾ã™...
+:show_key_steps
+echo [Ÿ‚ÌƒXƒeƒbƒvi‰‰ñ‚¾‚¯E–ñ2•ªE–³—¿j]
+echo   1. Clip Extractor ‚ğ‹N“®‚µAuSettings / İ’èvƒ^ƒu‚ğŠJ‚­
+echo   2. Google AI Studio ^(https://aistudio.google.com/apikey^) ‚Å–³—¿ƒL[‚ğæ“¾
+echo   3. uAPIƒL[v—“‚É“\‚Á‚Äu‚±‚ÌƒL[‚ğ•Û‘¶v¨uÚ‘±ƒeƒXƒgv‚ğ‰Ÿ‚·
+echo   ¦ –À‚Á‚½‚ç“¯«‚ÌuSETUP_GUIDE.htmlvi}‰ğƒKƒCƒhj‚ğ‚²——‚­‚¾‚³‚¢B
+
+:ask_launch
+echo.
+echo ¡‚·‚® Clip Extractor ‚ğ‹N“®‚µ‚Ü‚·‚©H [Y=‹N“®‚·‚é / N=‚ ‚Æ‚Å‹N“®]
+choice /c YN /n
+if not errorlevel 2 goto :launch
+echo.
+echo ‹N“®‚·‚é‚Æ‚«‚ÍƒfƒXƒNƒgƒbƒv‚ÌuClip Extractorv‚Ü‚½‚Í
+echo ‚±‚ÌƒtƒHƒ‹ƒ_‚ÌuClip Extractor.batv‚ğƒ_ƒuƒ‹ƒNƒŠƒbƒN‚µ‚Ä‚­‚¾‚³‚¢B
+pause
+exit /b 0
+
+:launch
+if exist "%~dp0.gemini_key" goto :launch_app
+if not exist "%~dp0SETUP_GUIDE.html" goto :launch_app
+echo [INFO] ‰‰ñ—p‚Ì}‰ğƒKƒCƒhiSETUP_GUIDE.htmlj‚ğƒuƒ‰ƒEƒU‚ÅŠJ‚«‚Ü‚·...
+start "" "%~dp0SETUP_GUIDE.html"
+:launch_app
+echo [INFO] Clip Extractor ‚ğ‹N“®‚µ‚Ä‚¢‚Ü‚·...
 start "" "%~dp0Clip Extractor.bat"
 exit /b 0
 
 :: ==========================================
-:: ã‚µãƒ–ãƒ«ãƒ¼ãƒãƒ³: PATH å†èª­ã¿è¾¼ã¿ï¼ˆå†èµ·å‹•ä¸è¦åŒ–ï¼‰
+:: ƒTƒuƒ‹[ƒ`ƒ“: PATH Ä“Ç‚İ‚İiÄ‹N“®•s—v‰»j
 :: ==========================================
 :refresh_path
 for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "$m=[Environment]::GetEnvironmentVariable('Path','Machine'); $u=[Environment]::GetEnvironmentVariable('Path','User'); ($m,$u | Where-Object { $_ }) -join ';'"`) do (
@@ -186,7 +192,7 @@ for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "$m=[Environme
 exit /b 0
 
 :: ==========================================
-:: ã‚µãƒ–ãƒ«ãƒ¼ãƒãƒ³: åˆ©ç”¨å¯èƒ½ãª Python ã‚³ãƒãƒ³ãƒ‰ã‚’æ¤œå‡º
+:: ƒTƒuƒ‹[ƒ`ƒ“: —˜—p‰Â”\‚È Python ƒRƒ}ƒ“ƒh‚ğŒŸo
 :: ==========================================
 :detect_python
 set "PYTHON_CMD="
