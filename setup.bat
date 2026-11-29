@@ -152,7 +152,7 @@ if exist "%~dp0.gemini_key" (
 ) else (
     echo [次のステップ（初回だけ・約2分・無料）]
     echo   1. Clip Extractor を起動し、「Settings / 設定」タブを開く
-    echo   2. Google AI Studio (https://aistudio.google.com/apikey) で無料キーを取得
+    echo   2. Google AI Studio ^(https://aistudio.google.com/apikey^) で無料キーを取得
     echo   3. 「APIキー」欄に貼って「💾 このキーを保存」→「🔍 接続テスト」を押す
     echo   ※ 迷ったら同梱の「SETUP_GUIDE.html」（図解ガイド）をご覧ください。
 )
